@@ -4,6 +4,28 @@ header {
   background-color: #F4F1E8;
 } 
 
+/* Menu déroulant */
+
+.menu {
+  border: none;
+  background-color: #F4F1E8;
+  padding: 25px;
+}
+
+.menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.menu li {
+  margin-bottom: 15px;
+}
+
+.menu a {
+  color: #233428;
+  text-decoration: none;
+}
+
 .menu-button {
   display: flex;
   flex-direction: column;
@@ -46,48 +68,120 @@ header {
 }
 
 
+
 /* Polices*/ 
 @font-face {
-  font-family: "Inter";
-  src: url("../assets/") format("woff2");
-  font-weight: 200;
+  font-family: "Nunito";
+  src: url("medias/nunito-v32-latin/nunito-v32-latin-regular.woff2") format("woff2");
+  font-weight: 800;
   font-display: swap;
 }
  
 @font-face {
-  font-family: "Inter";
-  src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-family: "Nunito Sans";
+  src: url("medias/nunito-sans-v19-latin/nunito-sans-v19-latin-regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
- 
-@font-face {
-  font-family: "Inter";
-  src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
- 
-@font-face {
-  font-family: "Playfair Display";
-  src: url("../assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
 
 /*body*/ 
 body { 
     background-color: #F4F1E8;
 }
+
+/*ateliers filtre*/
+
+{
+ .box-sizing: border-box
+  font-family: "Ninuto", "Ninuto Sans", sans-serif;
+}
+
+.filtre-container {
+  background-color: #cde0b4; /* Vert clair du fond */
+  padding: 24px;
+  max-width: 340px;
+  border-radius: 4px;
+}
+
+.filtre-titre {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f241d;
+}
+
+.champ-groupe {
+  margin-bottom: 18px;
+}
+
+.champ-groupe label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1f241d;
+}
+
+.champ-groupe select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  background-color: #f3eee8; /* Beige très clair des champs */
+  border: 1.5px solid #a8a99e;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #1d2a20;
+  outline: none;
+  cursor: pointer;
+  /* Masque la flèche par défaut du navigateur si vous gardez le symbole ▾ dans le label */
+  appearance: none; 
+}
+
+.champ-groupe select:focus {
+  border-color: #3f5e36;
+}
+
+.btn-filtrer {
+  margin-top: 6px;
+  padding: 14px 34px;
+  background-color: #3f5e36; /* Vert foncé du bouton */
+  color: #ffffff;
+  border: none;
+  border-radius: 50px; /* Forme pilule */
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-filtrer:hover {
+  background-color: #2f4728;
+}
+
+.btn-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e4e7d4; 
+  color: #1d2a20;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 14px 16px;
+  transition: background-color 0.2s;
+}
+.btn-register:hover {
+  background-color: #e4e7d4;
+}
+
 /*carte*/ 
 
-body { 
-  font-family: "Nunito", "Nunito Sans";
+body {
+  font-family: "Nunito", "Nunito Sans", sans-serif;
   background-color: #F4F1E8;
-  display: flex;
-  justify-content: center;
-  padding: 40px;
+  margin: 0;
+  padding: 0;
 }
 .card {
   width: 280px;
@@ -148,15 +242,28 @@ body {
 }
 
 
+
+
+
 /*footer*/ 
 footer {
     background-color: #233428;
 } 
-.site-footer {
-  padding: var(--space-5) var(--gouttiere);
-  background-color: var(--surface-sombre);
-  color: #F4F1E8 var(--texte-inverse);
-} 
+
+/*Couleur de base pour tout le texte du footer*/
+footer {
+  color:#F4F1E8
+}
+
+/* Forcer la couleur sur les liens*/
+footer a,
+footer a:visited,
+footer a:hover,
+footer a:active {
+  color: #F4F1E8;
+  text-decoration: none;
+}
+
 .site-footer {
   background-color: #243326;
   color: #e8ece8;
@@ -166,7 +273,6 @@ footer {
 }
 
 .footer-brand {
-  display: flex;
   align-items: center;
   gap: 0.5rem;
   font-size: 1.35rem;
@@ -186,12 +292,8 @@ footer {
 }
 
 .site-footer a {
-  color: #e8ece8;
+  color: #F4F1E8;
   text-decoration: none;
-}
-
-.site-footer a:hover {
-  text-decoration: underline;
 }
 
 .footer-divider {
