@@ -1,0 +1,217 @@
+/*header*/
+
+header {
+  background-color: #F4F1E8;
+} 
+
+.menu-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+.menu-button, .menu-close {
+  min-width: var(--cible);
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.entete {
+  display: flex;                  /* Place les éléments côte à côte */
+  justify-content: space-between; /* Pousse le 1er à gauche et le 2e à droite */
+  align-items: center;            /* Centre verticalement le logo et le bouton */
+  padding: 10px 20px;             /* Espace intérieur pour décoller des bords */
+} 
+.site-header {
+  display: flex;
+  justify-content: space-between; /* Espace au maximum le logo et le menu */
+  align-items: center;            /* Aligne verticalement au centre */
+  padding: 15px 20px;             /* Ajoute un peu d'air sur les bords */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;                       /* Espace entre l'icône clé et "Clé de 15" */
+  text-decoration: none;
+}
+
+.menu-burger {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+
+/* Polices*/ 
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/") format("woff2");
+  font-weight: 200;
+  font-display: swap;
+}
+ 
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+ 
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+ 
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+
+/*body*/ 
+body { 
+    background-color: #F4F1E8;
+}
+/*carte*/ 
+
+body { 
+  font-family: "Nunito", "Nunito Sans";
+  background-color: #F4F1E8;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+.card {
+  width: 280px;
+  background-color: #f3f5ef;
+  border: 1px solid #e2e6dc;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-image {
+  width: 350;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 18px 20px 22px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #d6e6c3;
+  color: #4F5B4C;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  margin: 0 0 14px 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: #1d2a20;
+}
+
+.card-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4F5B4C;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.card-info:last-child {
+  margin-bottom: 0;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+
+/*footer*/ 
+footer {
+    background-color: #233428;
+} 
+.site-footer {
+  padding: var(--space-5) var(--gouttiere);
+  background-color: var(--surface-sombre);
+  color: #F4F1E8 var(--texte-inverse);
+} 
+.site-footer {
+  background-color: #243326;
+  color: #e8ece8;
+  font-family: "Nunito","Nunito Sans";
+  padding: 2.5rem 1.5rem;
+  line-height: 1.6;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #F4F1E8;
+  margin-bottom: 1.25rem;
+}
+
+.footer-info p,
+.footer-contact p {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.footer-contact {
+  margin-top: 1.25rem;
+}
+
+.site-footer a {
+  color: #e8ece8;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-divider {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 1.5rem 0;
+}
+
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+.footer-nav li {
+  margin-bottom: 0.75rem;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin: 0;
+}
