@@ -8,31 +8,42 @@
 <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
-<header class="site-header home-header"> 
-    <a href="index.html"><img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel/icône/cle.svg" alt="Clé de 15" width="50" height="50">Clé de 15</a>
-    <nav aria-label="Main navigation">
-      <ul>
-       <button class="menu-button" type="button" popovertarget="menu">
-        <img src="medias/SAE105 · Kit 4 · Clé de 15 × Menu/icône/menu.svg" alt="Menu" width="40" height="40">
-      </button>
-      <nav class="menu" id="menu" popover aria-label="Main menu">
-        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
-          <img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel close menu/icône/fermer.svg" alt="Close the menu" width="24" height="24">
+<header class="site-header">
+
+    <a href="index.html" class="logo">
+        <img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel/icône/cle.svg" alt="" width="50" height="50">
+        Clé de 15
+    </a>
+
+    <button class="menu-button" type="button"
+        popovertarget="menu">
+        <img src="medias/SAE105 · Kit 4 · Clé de 15 × Menu/icône/menu.svg" alt="Ouvrir le menu"
+             width="40" height="40">
+    </button>
+
+    <nav class="menu" id="menu" popover
+         aria-label="Menu principal">
+
+        <button class="menu-close" type="button"
+            popovertarget="menu"
+            popovertargetaction="hide">
+            <img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel close menu/icône/fermer.svg" alt="Fermer"
+                 width="24" height="24">
         </button>
-    <p>
-    <li> 
-      <a href="index.html">Accueil</a>
-      <a href="atelier-crevaison.html">Atelier-crevaison</a>
-      <a href="ateliers.html">Ateliers</a>
-      <a href="atelier-freins.html">Atelier-freins</a>
-      <a href="association.html">Association</a>
-      <a href="contact.html">Contact</a>
-      <a href="mentions-legales.html">Mentions Légales</a>
-      <a href="404.html">Page 404</a>
-      </li> 
-</ul>
+
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="atelier-crevaison.html">Atelier-crevaison</a></li>
+            <li><a href="ateliers.html">Ateliers</a></li>
+            <li><a href="atelier-freins.html">Atelier-freins</a></li>
+            <li><a href="association.html">Association</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="404.html">Page 404</a></li>
+        </ul>
     </nav>
-  </header>
+
+</header>
   <p>Accueil/ Mentions légales</p>
 
  <h2>Mentions légales</h2> 
@@ -51,42 +62,64 @@
 
 <h3>Crédits</h3>
 
-<p>Site réalisé par [prénom et nom], étudiant·e en BUT MMI, dans le cadre d’une SAÉ — client fictif. Photographies : [auteurs, Unsplash]. Vidéo : [auteur, Pexels]. Polices : [noms et licence]. Icônes : Lucide (licence ISC).</p>
+<p>Site réalisé par Anthony Koustov, étudiant en BUT MMI, dans le cadre d’une SAÉ — client fictif. Photographies : [auteurs, Unsplash]. Vidéo : [auteur, Pexels]. Polices : [noms et licence]. Icônes : Lucide (licence ISC).</p>
 
 
 
-
-
-
-
-
-  <footer> 
-      <a href="index.html">
-        <img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel/icône/cle.svg"> 
-        <span class ="Clé de 15"></span>
-
-      <p> 
-<div class="footer-info">
-    <p class="subtitle"><strong>Atelier vélo participatif</strong></p>
-    <p>14 rue de la Côte, 25200 Montbéliard</p>
-    <p>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</p>
+<footer class="site-footer">
+  <!-- Séparateur ondulé (Image 3) -->
+  <div class="footer-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 C360,0 720,80 1080,40 C1260,20 1380,30 1440,40 L1440,80 L0,80 Z" fill="#233329"></path>
+    </svg>
   </div>
 
-  <div class="footer-contact">
-    <p><a href="mailto:bonjour@cle-de-15.fr">✉️ bonjour@cle-de-15.fr</a></p>
-    <p><a href="tel:0353010015">📞 03 53 01 00 15</a></p>
-  </div>
-  <hr class="footer-divider">
+  <div class="footer-content">
+    <!-- Logo : Icône clé + Texte côte à côte -->
+    <div class="footer-brand">
+      <svg class="icon-wrench" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <span>Clé de 15</span>
+    </div>
 
-  <nav class="footer-nav">
-    <ul>
-      <li><a href="les ateliers">Les ateliers</a></li>
-      <li><a href="l'association">L'association</a></li>
-      <li><a href="contct et adhésion">Contact et adhésion</a></li>
-      <li><a href="Mentions Légales">Mentions légales</a></li>
-    </ul>
-  </nav>
-  <p class="copyright">© 2027 Clé de 15 — association loi 1901</p>
+    <!-- Infos et liens -->
+    <p><strong>Atelier vélo participatif</strong><br>
+    14 rue de la Côte, 25200 Montbéliard<br>
+    mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</p>
+
+    <ul class="footer-contact">
+  <li>
+    <a href="mailto:bonjour@cle-de-15.fr" class="contact-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      <span>bonjour@cle-de-15.fr</span>
+    </a>
+  </li>
+  <li>
+    <a href="tel:0353010015" class="contact-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>03 53 01 00 15</span>
+    </a>
+  </li>
+</ul>
+
+    <hr class="footer-divider">
+
+    <nav class="footer-links">
+      <a href="/ateliers">Les ateliers</a>
+      <a href="/association">L'association</a>
+      <a href="/contact">Contact et adhésion</a>
+      <a href="/mentions-legales">Mentions légales</a>
+    </nav>
+
+    <!-- Mention légale en bas -->
+    <p class="footer-copyright">© 2027 Clé de 15 — association loi 1901</p>
+  </div>
 </footer>
-  </body>
-</html>
+</body>
+</html> 

@@ -8,92 +8,234 @@
 <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
-<header class="site-header home-header"> 
-    <a href="index.html"><img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel/icône/cle.svg" alt="Clé de 15" width="50" height="50">Clé de 15</a>
-    <nav aria-label="Main navigation">
-      <ul>
-       <button class="menu-button" type="button" popovertarget="menu">
-        <img src="medias/SAE105 · Kit 4 · Clé de 15 × Menu/icône/menu.svg" alt="Menu" width="40" height="40">
-      </button>
-      <nav class="menu" id="menu" popover aria-label="Main menu">
-        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
-          <img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel close menu/icône/fermer.svg" alt="Close the menu" width="24" height="24">
+<header class="site-header">
+
+    <a href="index.html" class="logo">
+        <img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel/icône/cle.svg" alt="" width="50" height="50">
+        Clé de 15
+    </a>
+
+    <button class="menu-button" type="button"
+        popovertarget="menu">
+        <img src="medias/SAE105 · Kit 4 · Clé de 15 × Menu/icône/menu.svg" alt="Ouvrir le menu"
+             width="40" height="40">
+    </button>
+
+    <nav class="menu" id="menu" popover
+         aria-label="Menu principal">
+
+        <button class="menu-close" type="button"
+            popovertarget="menu"
+            popovertargetaction="hide">
+            <img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel close menu/icône/fermer.svg" alt="Fermer"
+                 width="24" height="24">
         </button>
-    <p>
-    <li> 
-      <a href="index.html">Accueil</a>
-      <a href="atelier-crevaison.html">Atelier-crevaison</a>
-      <a href="ateliers.html">Ateliers</a>
-      <a href="atelier-freins.html">Atelier-freins</a>
-      <a href="association.html">Association</a>
-      <a href="contact.html">Contact</a>
-      <a href="mentions-legales.html">Mentions Légales</a>
-      <a href="404.html">Page 404</a>
-      </li> 
-</ul>
+
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="atelier-crevaison.html">Atelier-crevaison</a></li>
+            <li><a href="ateliers.html">Ateliers</a></li>
+            <li><a href="atelier-freins.html">Atelier-freins</a></li>
+            <li><a href="association.html">Association</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="404.html">Page 404</a></li>
+        </ul>
     </nav>
-  </header>
-  <p>Accueil/ Les ateliers/ Réparer une crevaison</p>
-<span class="badge">DÉBUTANT</span>
-<h3>Deux heures pour apprendre à démonter une roue, trouver la fuite, poser une rustine et regonfler à la bonne pression.</h3>
-<article class="atelier">
-  <img src="medias/item-3-reparer-une-crevaison.jpg" alt="" width = "312" height = "208" loading="lazy">
-  <p>Les démonte-pneus: toujours deux, jamias un tournevis</p>
-</article>
 
+</header>
+ <main id="contenu">
+    <div class="entete-page">
+      <nav aria-label="Fil d'Ariane">
+        <ol class="fil-ariane__liste">
+          <li class="fil-ariane__item"><a class="fil-ariane__lien" href="index.html">Accueil</a></li>
+          <li class="fil-ariane__item"><a class="fil-ariane__lien" href="ateliers.html">Les ateliers</a></li>
+          <li class="fil-ariane__item" aria-current="page">Réparer une crevaison</li>
+        </ol>
+      </nav>
 
+      <span class="badge">DÉBUTANT</span>
+      <h1>Réparer une crevaison</h1>
+      <p class="chapo">
+        Deux heures pour apprendre à démonter une roue, trouver la fuite, poser une rustine et regonfler à la bonne pression.
+      </p>
+    </div>
 
+    <figure class="vignette">
+      <img
+        class="vignette__image vignette__image--arche"
+        src="medias/item-3-reparer-une-crevaison.jpg"
+        alt="Mains posant un démonte-pneu sur une roue de vélo"
+        width="312"
+        height="208"
+        loading="lazy"
+      >
+      <figcaption class="vignette__legende">
+        Les démonte-pneus : toujours deux, jamais un tournevis.
+      </figcaption>
+    </figure>
 
+    <section class="section">
+      <aside class="infos" aria-label="Informations pratiques">
+        <div class="infos__groupe">
+          <div class="infos__label">Date</div>
+          <p class="infos__valeur">samedi 16 janvier 2027</p>
+        </div>
+        <div class="infos__groupe">
+          <div class="infos__label">Horaire</div>
+          <p class="infos__valeur">10 h – 12 h</p>
+        </div>
+        <div class="infos__groupe">
+          <div class="infos__label">Lieu</div>
+          <p class="infos__valeur">L'atelier, 14 rue de la Côte, Montbéliard</p>
+        </div>
+        <div class="infos__groupe">
+          <div class="infos__label">Places</div>
+          <p class="infos__valeur">8, il en reste 3</p>
+        </div>
+        <div class="infos__groupe">
+          <div class="infos__label">Tarif</div>
+          <p class="infos__valeur">gratuit pour les adhérents, 5 € sinon</p>
+        </div>
+      </aside>
 
+      <a class="bouton" href="contact.html">
+        <span>S'inscrire à cet atelier</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
 
+    <section class="section">
+      <h2>Ce que vous allez apprendre</h2>
+      <ul class="liste-coches">
+        <li class="liste-coches__item">
+          <img class="icone icone--terre" src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel correct/icône/coche.svg" alt="" width="20" height="20">
+          <span>Démonter et remonter une roue sans abîmer la jante</span>
+        </li>
+        <li class="liste-coches__item">
+          <img class="icone icone--terre" src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel correct/icône/coche.svg" alt="" width="20" height="20">
+          <span>Trouver la fuite, même minuscule</span>
+        </li>
+        <li class="liste-coches__item">
+          <img class="icone icone--terre" src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel correct/icône/coche.svg" alt="" width="20" height="20">
+          <span>Poser une rustine qui tient</span>
+        </li>
+        <li class="liste-coches__item">
+          <img class="icone icone--terre" src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel correct/icône/coche.svg" alt="" width="20" height="20">
+          <span>Choisir la bonne pression pour votre pneu</span>
+        </li>
+      </ul>
+    </section>
 
+    <section class="section">
+      <h2>À apporter</h2>
+      <p>
+        Votre vélo, et une chambre à air de rechange si vous en avez une. Les outils sont fournis.
+      </p>
+    </section>
 
+    <section class="section">
+      <h2>En images</h2>
+      <ul class="galerie">
+        <li>
+          <img
+            class="galerie__image galerie__image--arche"
+            src="medias/galerie-1.jpg"
+            alt="Réglage d'un vélo sur pied d'atelier"
+            width="152"
+            height="170"
+            loading="lazy"
+          >
+        </li>
+        <li>
+          <img
+            class="galerie__image galerie__image--arche"
+            src="medias/galerie-2.jpg"
+            alt="Établi et outils suspendus dans l'atelier"
+            width="152"
+            height="170"
+            loading="lazy"
+          >
+        </li>
+      </ul>
+    </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- <footer> 
-      <a href="index.html">
-        <img src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel/icône/cle.svg"> 
-        <span class ="Clé de 15"></span>
-
-      <p> 
-<div class="footer-info">
-    <p class="subtitle"><strong>Atelier vélo participatif</strong></p>
-    <p>14 rue de la Côte, 25200 Montbéliard</p>
-    <p>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</p>
+    <section class="section">
+      <h2>Un autre atelier ?</h2>
+      <article class="carte">
+        <img
+          class="carte__visuel"
+          src="medias/item-4-regler-ses-freins.jpg"
+          alt="Étrier et disque de frein sur un vélo"
+          width="310"
+          height="176"
+          loading="lazy"
+        >
+        <div class="carte__corps">
+          <span class="badge carte__badge">INTERMÉDIAIRE</span>
+          <h3 class="carte__titre">
+            <a class="carte__lien" href="atelier-freins.html">Régler ses freins à disque</a>
+          </h3>
+          <p class="carte__info">Mer. 20 janv. · 18 h – 20 h</p>
+          <p class="carte__info">L'atelier, Montbéliard</p>
+        </div>
+      </article>
+    </section>
+  </main>
+<footer class="site-footer">
+  <!-- Séparateur ondulé (Image 3) -->
+  <div class="footer-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 C360,0 720,80 1080,40 C1260,20 1380,30 1440,40 L1440,80 L0,80 Z" fill="#233329"></path>
+    </svg>
   </div>
 
-  <div class="footer-contact">
-    <p><a href="mailto:bonjour@cle-de-15.fr">✉️ bonjour@cle-de-15.fr</a></p>
-    <p><a href="tel:0353010015">📞 03 53 01 00 15</a></p>
-  </div>
-  <hr class="footer-divider">
+  <div class="footer-content">
+    <!-- Logo : Icône clé + Texte côte à côte -->
+    <div class="footer-brand">
+      <svg class="icon-wrench" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <span>Clé de 15</span>
+    </div>
 
-  <nav class="footer-nav">
-    <ul>
-      <li><a href="les ateliers">Les ateliers</a></li>
-      <li><a href="l'association">L'association</a></li>
-      <li><a href="contct et adhésion">Contact et adhésion</a></li>
-      <li><a href="Mentions Légales">Mentions légales</a></li>
-    </ul>
-  </nav>
-  <p class="copyright">© 2027 Clé de 15 — association loi 1901</p>
+    <!-- Infos et liens -->
+    <p><strong>Atelier vélo participatif</strong><br>
+    14 rue de la Côte, 25200 Montbéliard<br>
+    mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</p>
+
+    <ul class="footer-contact">
+  <li>
+    <a href="mailto:bonjour@cle-de-15.fr" class="contact-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      <span>bonjour@cle-de-15.fr</span>
+    </a>
+  </li>
+  <li>
+    <a href="tel:0353010015" class="contact-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>03 53 01 00 15</span>
+    </a>
+  </li>
+</ul>
+
+    <hr class="footer-divider">
+
+    <nav class="footer-links">
+      <a href="/ateliers">Les ateliers</a>
+      <a href="/association">L'association</a>
+      <a href="/contact">Contact et adhésion</a>
+      <a href="/mentions-legales">Mentions légales</a>
+    </nav>
+
+    <!-- Mention légale en bas -->
+    <p class="footer-copyright">© 2027 Clé de 15 — association loi 1901</p>
+  </div>
 </footer>
-  </body>
-</html>   
+</body>
+</html> 

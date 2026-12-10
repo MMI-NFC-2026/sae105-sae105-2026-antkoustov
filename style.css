@@ -1,3 +1,891 @@
+Style
+ · CSS
+/* =============================================================
+   Clé de 15 — feuille de style unique (SAÉ 105, charte Naturel)
+   Ordre : 1 polices · 2 variables · 3 bases · 4 blocs · 5 pied de page
+   Convention : BEM (bloc, bloc__element, bloc--modificateur)
+   Règle : pas d'id, pas de sélecteur de balise dans un bloc,
+           une valeur de couleur ou d'espace écrite une seule fois.
+   ============================================================= */
+
+/* ---------- 1. Polices : un fichier par graisse ---------- */
+/* Fichiers à télécharger sur google-webfonts-helper (format woff2, jeu "latin") */
+
+@font-face {
+  font-family: "Nunito";
+  src: url("medias/nunito-v32-latin/nunito-v32-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+ 
+@font-face {
+  font-family: "Nunito";
+  src: url("medias/nunito-v32-latin/nunito-v32-latin-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+ 
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("medias/nunito-sans-v19-latin/nunito-sans-v19-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+ 
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("medias/nunito-sans-v19-latin/nunito-sans-v19-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 2. Variables : un seul endroit décide ---------- */
+ 
+:root {
+  /* Couleurs, nommées par rôle (jamais par teinte) */
+  --surface: #f4f1e8;
+  --surface-douce: #e4e7d4;
+  --surface-vive: #cde0b4;
+  --surface-carte: #f3f5ef;
+  --surface-champ: #f3eee8;
+  --surface-sombre: #233428;
+  --texte: #1d2a20;
+  --texte-secondaire: #4f5b4c;
+  --texte-inverse: #f4f1e8;
+  --accent: #3f5e36;
+  --accent-survol: #2f4728;
+  --accent-terre: #a4552e;
+  --accent-clair: #d8e5c0;
+  --pastille: #d6e6c3;
+  --bordure: #6a7366;
+  --bordure-douce: #e2e6dc;
+  --erreur: #b3261e;
+ 
+  /* Valeurs que les zones sombres redéfinissent */
+  --couleur-lien: var(--accent);
+  --couleur-lien-survol: var(--accent-survol);
+  --couleur-focus: var(--accent-terre);
+ 
+  /* Typographie : une échelle, pas des valeurs au jugé */
+  --police-titre: "Nunito", system-ui, sans-serif;
+  --police-texte: "Nunito Sans", system-ui, sans-serif;
+  --corps: 1rem;
+  --r: 1.25;
+ 
+  /* Espace : un pas de 8 px et ses multiples */
+  --pas: 0.5rem;
+  --espace-2: calc(var(--pas) * 2);
+  --espace-3: calc(var(--pas) * 3);
+  --espace-4: calc(var(--pas) * 4);
+  --espace-6: calc(var(--pas) * 6);
+  --gouttiere: 1.25rem;
+  --marge: max(var(--gouttiere), calc((100% - 40rem) / 2));
+ 
+  /* Formes */
+  --rayon: 0.75rem;
+  --rayon-organique: 0.75rem 0.75rem 2rem 0.75rem;
+  --rayon-arche: 50% 50% 0.75rem 0.75rem / 75% 75% 0.75rem 0.75rem;
+ 
+  /* Taille minimale d'une cible tactile : 44 px */
+  --cible: 2.75rem;
+ 
+  /* Mouvement */
+  --duree: 200ms;
+  --duree-mouvement: 200ms;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-mouvement: 0s;
+  }
+}
+
+/* Bouton vert avec flèche */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: var(--cible);
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--texte-inverse);
+  font-family: var(--police-texte);
+  font-size: var(--corps);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duree) ease, transform var(--duree-mouvement) ease;
+}
+
+.bouton:hover {
+  border-color: var(--accent-survol);
+  background: var(--accent-survol);
+  color: var(--texte-inverse);
+}
+
+/* Première image : arche comme sur la maquette */
+.hero__image {
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 50% 50% 0.75rem 0.75rem / 75% 75% 0.75rem 0.75rem;
+}
+
+/* Si tu veux un cercle parfait à la place de l'arche, remplace par :
+.hero__image--cercle {
+  width: 18rem;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+*/
+/* ---------- 3. Bases : les balises nues ---------- */
+ 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+ 
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: var(--corps);
+  font-weight: 400;
+  line-height: 1.6;
+}
+ 
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--pas);
+  font-family: var(--police-titre);
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+ 
+h1 {
+  font-size: calc(var(--corps) * var(--r) * var(--r) * var(--r));
+}
+ 
+h2 {
+  font-size: calc(var(--corps) * var(--r) * var(--r));
+}
+ 
+h3 {
+  font-size: calc(var(--corps) * var(--r));
+}
+ 
+p {
+  margin: 0 0 var(--espace-2);
+}
+ 
+a {
+  color: var(--couleur-lien);
+}
+ 
+a:hover {
+  color: var(--couleur-lien-survol);
+}
+ 
+address {
+  font-style: normal;
+}
+ 
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+ 
+:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 3px;
+} 
+
+/* ---------- 4. Blocs ---------- */
+ 
+/* Lien d'évitement : visible seulement au clavier */
+.lien-evitement {
+  position: absolute;
+  inset-block-start: -4rem;
+  inset-inline-start: var(--gouttiere);
+  z-index: 10;
+  padding: var(--pas) var(--espace-2);
+  background: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+ 
+.lien-evitement:focus {
+  inset-block-start: var(--pas);
+}
+ 
+/* Icônes (sprite medias/icones.svg) */
+.icone {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+ 
+.icone--petite {
+  width: 1rem;
+  height: 1rem;
+}
+ 
+.icone--clair {
+  color: var(--accent-clair);
+}
+ 
+.icone--terre {
+  color: var(--accent-terre);
+}
+ 
+/* Séparateur ondulé décoratif (SVG en ligne, <use> du sprite) */
+.vague {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  fill: currentColor;
+}
+ 
+.vague--douce {
+  color: var(--surface-douce);
+}
+ 
+.vague--sombre {
+  color: var(--surface-sombre);
+}
+ 
+.vague--retournee {
+  transform: scaleY(-1);
+}
+ 
+/* Bouton-icône : menu et fermeture */
+.bouton-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--cible);
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+ 
+/* En-tête du site */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--pas) var(--marge);
+  background: var(--surface);
+  border-block-end: 1px solid var(--bordure-douce);
+}
+ 
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pas);
+  min-height: var(--cible);
+  color: var(--texte);
+  font-family: var(--police-titre);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+ 
+.site-header__logo .icone {
+  color: var(--accent);
+}
+ 
+/* Menu : panneau popover au-dessus de toute la page */
+.menu {
+  --couleur-lien: var(--texte-inverse);
+  --couleur-lien-survol: var(--accent-clair);
+  --couleur-focus: var(--accent-clair);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--gouttiere) var(--marge);
+  border: 0;
+  background: var(--surface-sombre);
+  color: var(--texte-inverse);
+  flex-direction: column;
+  opacity: 0;
+  transition:
+    opacity var(--duree) ease,
+    overlay var(--duree) allow-discrete,
+    display var(--duree) allow-discrete;
+}
+ 
+.menu:popover-open {
+  display: flex;
+  opacity: 1;
+}
+ 
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+  }
+}
+ 
+/* La page ne défile plus tant que le menu est ouvert */
+html:has(.menu:popover-open) {
+  overflow: hidden;
+}
+ 
+.menu__fermer {
+  align-self: flex-end;
+}
+ 
+.menu__liste {
+  margin: var(--espace-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+ 
+.menu__lien {
+  display: block;
+  padding: var(--pas) 0;
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+ 
+.menu__lien[aria-current="page"] {
+  color: var(--accent-clair);
+}
+ 
+/* En-tête d'une page : fil d'Ariane, badge, titre, chapô */
+.entete-page {
+  padding: var(--espace-3) var(--marge) 0;
+}
+ 
+.chapo {
+  color: var(--texte-secondaire);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+ 
+/* Fil d'Ariane */
+.fil-ariane__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--pas);
+  margin: 0 0 var(--espace-2);
+  padding: 0;
+  list-style: none;
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+}
+ 
+.fil-ariane__item + .fil-ariane__item::before {
+  content: "/";
+  margin-inline-end: var(--pas);
+}
+ 
+.fil-ariane__lien {
+  display: inline-block;
+  padding-block: var(--pas);
+  color: inherit;
+}
+ 
+/* Pastille de niveau */
+.badge {
+  display: inline-block;
+  margin: 0 0 var(--espace-2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pastille);
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+ 
+/* Boutons-liens */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pas);
+  min-height: var(--cible);
+  padding: var(--pas) var(--espace-3);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--police-texte);
+  font-size: var(--corps);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duree) ease,
+    transform var(--duree-mouvement) ease;
+}
+ 
+.bouton:hover {
+  border-color: var(--accent-survol);
+  background: var(--accent-survol);
+  color: #fff;
+}
+ 
+.bouton:active {
+  transform: scale(0.96);
+}
+ 
+.bouton--secondaire {
+  border-color: var(--texte);
+  background: transparent;
+  color: var(--texte);
+}
+ 
+.bouton--secondaire:hover {
+  border-color: var(--texte);
+  background: var(--surface-douce);
+  color: var(--texte);
+}
+ 
+/* Sections */
+.section {
+  padding: var(--espace-4) var(--marge);
+}
+ 
+.section--douce {
+  background: var(--surface-douce);
+}
+ 
+/* Accueil : bloc d'accroche */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-2);
+  padding: var(--espace-4) var(--marge);
+}
+ 
+.hero__titre {
+  margin: 0;
+  font-size: calc(var(--corps) * var(--r) * var(--r) * var(--r) * var(--r));
+}
+ 
+.hero__texte {
+  margin: 0;
+}
+ 
+.hero__image {
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--rayon-arche);
+}
+ 
+/* Cartes d'atelier */
+.liste-cartes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  margin: var(--espace-3) 0;
+  padding: 0;
+  list-style: none;
+}
+ 
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--bordure-douce);
+  border-radius: var(--rayon-organique);
+  background: var(--surface-carte);
+}
+ 
+.carte__visuel {
+  width: 100%;
+  aspect-ratio: 310 / 176;
+  object-fit: cover;
+}
+ 
+.carte__corps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pas);
+  padding: var(--espace-2) var(--espace-3) var(--espace-3);
+}
+ 
+.carte__badge {
+  margin: 0;
+}
+ 
+.carte__titre {
+  margin: 0;
+  font-weight: 600;
+}
+ 
+/* Le lien couvre toute la carte */
+.carte__lien {
+  color: inherit;
+  text-decoration: none;
+}
+ 
+.carte__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+ 
+.carte:has(.carte__lien:focus-visible) {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 3px;
+}
+ 
+.carte__info {
+  display: flex;
+  align-items: center;
+  gap: var(--pas);
+  margin: 0;
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+}
+ 
+/* Étapes numérotées : le numéro vient de la liste ordonnée */
+.etapes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  margin: var(--espace-2) 0 0;
+  padding-inline-start: var(--espace-4);
+}
+ 
+.etapes__item::marker {
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+ 
+.etapes__titre {
+  margin: 0 0 0.25rem;
+  font-size: 1.0625rem;
+}
+ 
+.etapes__texte {
+  margin: 0;
+  color: var(--texte-secondaire);
+}
+ 
+/* Citation pleine largeur, entre deux vagues */
+.citation {
+  margin: 0;
+  padding: var(--espace-4) var(--marge);
+  background: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+ 
+.citation__texte {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+ 
+.citation__phrase {
+  margin: 0;
+}
+ 
+.citation__auteur {
+  margin-block-start: var(--espace-2);
+  color: var(--accent-clair);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+ 
+/* Témoignage sur fond vert foncé (page association) */
+.temoignage {
+  margin: var(--espace-3) 0;
+  padding: var(--espace-3);
+  border-radius: var(--rayon-organique);
+  background: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+ 
+.temoignage__texte {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+ 
+.temoignage__phrase {
+  margin: 0;
+}
+ 
+.temoignage__auteur {
+  margin-block-start: var(--espace-2);
+  color: var(--accent-clair);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+ 
+/* Image principale d'une page atelier */
+.vignette {
+  margin: 0;
+  padding: var(--espace-3) var(--marge) 0;
+}
+ 
+.vignette__image {
+  width: 100%;
+  aspect-ratio: 312 / 208;
+  object-fit: cover;
+  border-radius: var(--rayon);
+}
+ 
+.vignette__legende {
+  margin-block-start: var(--pas);
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+}
+ 
+/* Cadre vert des informations pratiques */
+.infos {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-3);
+  border-radius: var(--rayon-organique);
+  background: var(--surface-douce);
+}
+ 
+.infos__groupe + .infos__groupe {
+  margin-block-start: var(--espace-2);
+}
+ 
+.infos__label {
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+ 
+.infos__valeur {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+ 
+/* Liste à coches */
+.liste-coches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: var(--espace-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+ 
+.liste-coches__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+ 
+/* Galerie : images rondes */
+.galerie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+  margin: var(--espace-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+ 
+.galerie__image {
+  width: 9.5rem;
+  height: 9.5rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+ 
+/* Équipe */
+.equipe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  margin: var(--espace-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+ 
+.membre__nom {
+  margin: 0;
+  font-weight: 700;
+}
+ 
+.membre__role {
+  margin: 0;
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+}
+ 
+/* Listes d'informations avec icône : adresse, horaires, contact */
+.liste-icones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pas);
+  margin: var(--espace-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+ 
+.liste-icones__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+ 
+.liste-icones__lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--cible);
+  text-decoration: none;
+}
+ 
+.liste-icones__lien:hover {
+  text-decoration: underline;
+}
+ 
+/* Formulaires : filtre et contact */
+.filtre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  margin: var(--espace-3) 0;
+  padding: var(--espace-3);
+  border-radius: var(--rayon-organique);
+  background: var(--surface-vive);
+}
+ 
+.filtre__titre {
+  margin: 0;
+  font-size: 1.125rem;
+}
+ 
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+ 
+.formulaire__note {
+  margin: 0;
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+}
+ 
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pas);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ 
+.champ__label {
+  padding: 0;
+  font-weight: 700;
+}
+ 
+.champ__saisie {
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  border: 1.5px solid var(--bordure);
+  border-radius: 0.625rem;
+  background: var(--surface-champ);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: var(--corps);
+}
+ 
+.champ__saisie--long {
+  min-height: 9rem;
+  padding: 0.75rem 0.875rem;
+  resize: vertical;
+}
+ 
+.champ__saisie:user-invalid {
+  border-color: var(--erreur);
+}
+ 
+.champ__aide {
+  margin: 0;
+  color: var(--texte-secondaire);
+  font-size: 0.875rem;
+}
+ 
+.choix {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--cible);
+}
+ 
+.choix__saisie {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+ 
+/* Page 404 */
+.page-erreur {
+  padding: var(--espace-6) var(--marge);
+  text-align: center;
+}
+ 
+.page-erreur__code {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+ 
+.page-erreur__recherche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  margin: var(--espace-3) 0;
+  text-align: start;
+}
+
 /*header*/
 
 header {
@@ -70,6 +958,16 @@ header {
 
 
 /* Polices*/ 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Nunito", "Nunito Sans", sans-serif;
+    background-color: #F4F1E8;
+    margin: 0;
+    padding: 0;
+}
 @font-face {
   font-family: "Nunito";
   src: url("medias/nunito-v32-latin/nunito-v32-latin-regular.woff2") format("woff2");
@@ -88,6 +986,7 @@ header {
 body { 
     background-color: #F4F1E8;
 }
+
 
 /*ateliers filtre*/
 
@@ -193,10 +1092,49 @@ body {
 }
 
 .card-image {
-  width: 350;
-  height: 150px;
-  object-fit: cover;
-  display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-img {
+    width: 100%;
+    height: 176px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body {
+    padding: 18px 20px 22px;
+}
+
+.card {
+    width: 100%;
+    max-width: 350px;
+    background-color: #f3f5ef;
+    border: 1px solid #e2e6dc;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-meta {
+    color: #4F5B4C;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+.card {
+    border-radius: 20px 20px 8px 20px;
+}
+
+.image-arche-velo {
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 50% 50% 12px 12px / 75% 75% 12px 12px;
+    display: block;
 }
 
 .card-content {
@@ -241,7 +1179,16 @@ body {
   flex-shrink: 0;
 }
 
-
+.image-arche-velo {
+  width: 100%;
+  max-width: 450px;       /* Adaptez selon la largeur voulue */
+  aspect-ratio: 3 / 2;    /* Conserve les proportions de la photo d'origine */
+  object-fit: cover;
+  
+  /* Grand dôme en haut (50% horizontal / 75% vertical) + coins bas légèrement arrondis (12px) */
+  border-radius: 50% 50% 12px 12px / 75% 75% 12px 12px;
+  display: block;
+}
 
 
 
@@ -316,4 +1263,87 @@ footer a:active {
   font-size: 0.8rem;
   opacity: 0.85;
   margin: 0;
+}
+
+.site-footer {
+  background-color: #233329; /* Vert foncé du fond */
+  color: #F4F1EA;
+  position: relative;
+  margin-top: 60px;
+}
+
+/* 1. Séparateur ondulé en haut */
+.footer-wave {
+  position: absolute;
+  top: -40px; /* Ajuste la hauteur de la vague au-dessus du bloc */
+  left: 0;
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+  line-height: 0;
+}
+.footer-wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* 2 & 3. Icône clé en #D8E5C0 alignée avec "Clé de 15" */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #D8E5C0; /* Applique la couleur au texte ET à l'icône */
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.footer-brand svg {
+  stroke: #D8E5C0; /* Force la couleur de l'icône clé si c'est un SVG */
+  flex-shrink: 0;
+}
+
+/* 4. Texte "© 2027 Clé de 15 — association loi 1901" en #D8E5C0 */
+.footer-copyright {
+  color: #D8E5C0;
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+/* Styles complémentaires pour le reste du pied de page */
+.footer-contact, .footer-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+/* Aligne l'icône à gauche du texte */
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px; /* Espace entre l'icône et le texte */
+  color: #F4F1EA;
+  text-decoration: none;
+}
+
+/* Rend les icônes visibles en vert clair (#D8E5C0) */
+.contact-item svg {
+  stroke: #D8E5C0; /* Ou fill: #D8E5C0 selon votre SVG */
+  flex-shrink: 0;  /* Empêche l'icône de s'écraser */
+}
+.footer-footer a, .site-footer a {
+  color: #F4F1EA;
+  text-decoration: none;
+}
+.footer-divider {
+  border: 0;
+  border-top: 1px solid rgba(216, 229, 192, 0.2);
+  margin: 1.5rem 0;
 }
