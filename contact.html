@@ -44,6 +44,14 @@
     </nav>
 
 </header>
+<main id="contenu" class="page-atelier">
+    <div class="entete-page">
+      <nav class="fil-ariane" aria-label="Fil d'Ariane">
+        <ol class="fil-ariane__liste">
+          <li class="fil-ariane__item"><a class="fil-ariane__lien" href="index.html">Accueil</a></li>
+          <li class="fil-ariane__item"><a class="fil-ariane__lien" href="contact.html">Contact et adhésion</a></li>
+        </ol>
+      </nav>
 
   <h2>Contact et adhésion</h2>
 
@@ -52,44 +60,91 @@
     bénévole vous répond sous 48
     heures. 
   </p>
- <section class="contact-section"> 
-        <form class="contact-form" action="#" method="post">
-          <!-- action : à brancher sur un service (Formspree, Netlify Forms…) -->
-          <p class="field">
-            <label for="contact-name">Nom</label>
-            <input id="contact-name" name="name" type="text"autocomplete="name" required>
-          </p>
-          <p class="field">
-            <label for="contact-email">Courriel</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" required>
-          </p>
-          <p class="field">
-            <label for="contact-bike">Bourse aux vélos</label>
-            <input id="contact-email" name="Bourse aux vélos" type="name" autocomplete="name" required>
-            </p>
-           <label for="contact-email">Téléphone (facultatif)</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" required>
-          </p>
-          <p class="field">
-            <label for="contact-email">Objet</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" required>
-          </p>
-          <p>Adhésion · Inscription à un atelier · Don de vélo · Autre</p>
-          <p class="field">
-            <label for="contact-message">Message</label>
-            <textarea id="contact-message" name="message"rows="6" required></textarea>
-          </p>
-          <button class="btn btn-big" type="Send">Envoyer le message</button>
-<p class="field">
-        </form>
-      </section>
+ <section class="section">
+    <form class="formulaire" action="#" method="post">
+      <div class="champ">
+        <label class="champ__label" for="nom">Nom</label>
+        <input class="champ__saisie" id="nom" name="nom" type="text" required>
+      </div>
+
+      <div class="champ">
+        <label class="champ__label" for="courriel">Courriel</label>
+        <input class="champ__saisie" id="courriel" name="courriel" type="email" required>
+        <p class="champ__aide">Pour vous répondre — jamais transmis.</p>
+      </div>
+
+      <div class="champ">
+        <label class="champ__label" for="bourse-velos">Bourse aux vélos</label>
+        <input class="champ__saisie" id="bourse-velos" name="bourse-velos" type="text">
+      </div>
+
+      <div class="champ">
+        <label class="champ__label" for="telephone">Téléphone (facultatif)</label>
+        <input class="champ__saisie" id="telephone" name="telephone" type="tel">
+      </div>
+
+      <div class="champ">
+        <label class="champ__label" for="objet">Objet</label>
+        <select class="champ__saisie" id="objet" name="objet" required>
+          <option value="">Choisir un objet</option>
+          <option value="adhesion">Adhésion</option>
+          <option value="atelier">Inscription à un atelier</option>
+          <option value="don">Don de vélo</option>
+          <option value="autre">Autre</option>
+        </select>
+        <p class="champ__aide">Adhésion · Inscription à un atelier · Don de vélo · Autre</p>
+      </div>
+
+      <div class="champ">
+        <label class="champ__label" for="message">Message</label>
+        <textarea class="champ__saisie champ__saisie--long" id="message" name="message" required></textarea>
+      </div>
+
+      <div class="choix">
+        <input class="choix__saisie" id="rgpd" name="rgpd" type="checkbox" required>
+        <label class="choix__label" for="rgpd">
+          J’accepte que mes données servent uniquement à traiter ma demande.
+        </label>
+      </div>
+
+      <button class="bouton" type="submit">Envoyer le message</button>
+    </form>
+  </section>
+
+  <section class="section section--douce">
 
       <h2>Nous trouver</h2>
 
-  <span>14 rue de la Côte, 25200 Montbéliard</span>
-  <span>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</span>
-  <span>bonjour@cle-de-15.fr</span>
-  <span>03 53 01 00 15</span>
+ <ul class="liste-icones">
+      <li class="liste-icones__item">
+        <svg class="icone icone--petite icone--terre" aria-hidden="true">
+          <use href="medias/icones.svg#icone-pin"></use>
+        </svg>
+        <span>14 rue de la Côte, 25200 Montbéliard</span>
+      </li>
+      <li class="liste-icones__item">
+        <svg class="icone icone--petite icone--terre" aria-hidden="true">
+          <use href="medias/icones.svg#icone-horloge"></use>
+        </svg>
+        <span>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</span>
+      </li>
+      <li class="liste-icones__item">
+        <a class="liste-icones__lien" href="mailto:bonjour@cle-de-15.fr">
+          <svg class="icone icone--petite icone--terre" aria-hidden="true">
+            <use href="medias/icones.svg#icone-mail"></use>
+          </svg>
+          <span>bonjour@cle-de-15.fr</span>
+        </a>
+      </li>
+      <li class="liste-icones__item">
+        <a class="liste-icones__lien" href="tel:+33353010015">
+          <svg class="icone icone--petite icone--terre" aria-hidden="true">
+            <use href="medias/icones.svg#icone-tel"></use>
+          </svg>
+          <span>03 53 01 00 15</span>
+        </a>
+      </li>
+    </ul>
 
   
 

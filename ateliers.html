@@ -44,6 +44,15 @@
     </nav>
 
 </header>
+<main id="contenu" class="page-atelier">
+    <div class="entete-page">
+      <nav class="fil-ariane" aria-label="Fil d'Ariane">
+        <ol class="fil-ariane__liste">
+          <li class="fil-ariane__item"><a class="fil-ariane__lien" href="index.html">Accueil</a></li>
+          <li class="fil-ariane__item"><a class="fil-ariane__lien" href="ateliers.html">Les ateliers</a></li>
+        </ol>
+      </nav>
+
   <h2> Les ateliers de janvier</h2>
 
   <p>Chaque atelier dure deux heures 
@@ -58,7 +67,6 @@
   <div class="champ-groupe"> 
   <label for="niveau">Niveau ▾ </label> 
   <select id="niveau" name="niveau">
-    <option value=""></option>
     <option value="DÉBUTANT"></option>
     <option value="INTERMÉDIARE"></option>
   </select>
@@ -66,14 +74,18 @@
 <div class="champ-groupe"> 
 <label for="mois">Mois ▾</label>
 <select id="niveau" name="niveau"> 
-    <option value=""></option>
     <option value="Janvier"></option>
+    <option value="Février"></option>
   </select>
   </div>
   <button type="submit" class="btn-filter">Filtrer</button>
   </form>
 
-  <h2> 6 ateliers en janviers</h2>
+  <ul>  
+  <h3> 6 ateliers en janviers</h3>
+  </ul>
+  
+  <ul> 
 <article class="card">
     <img src="medias/item-1-devoiler-une-roue.jpg" width="310" height="176" alt="Cadres de vélo dans un atelier" class="card-img">
     <div class="card-body">
@@ -83,9 +95,11 @@
       <div class="card-meta">📍 L’atelier, Montbéliard</div>
     </div>
   </article>
+</ul>
 
+  <ul> 
 <article class="card">
-    <img src="medias/item-2-reparer-une-crevaison.jpg" width="310" height="176" alt="Cadres de vélo dans un atelier 2" class="card-img">
+    <img src="medias/item-2-bien-eclaire-bien-vu.jpg" width="310" height="176" alt="Cadres de vélo dans un atelier 2" class="card-img">
     <div class="card-body">
       <span class="badge">Débutant</span>
       <h2 class="card-title">Bien éclairé, bien vu : l’hiver à vélo</h2>
@@ -93,7 +107,9 @@
       <div class="card-meta">📍 L’atelier, Montbéliard</div>
     </div>
   </article>
+</ul>
 
+<ul> 
   <article class="card">
     <img src="medias/item-3-reparer-une-crevaison.jpg" width="310" height="176" alt="Cadres de vélo dans un atelier 3" class="card-img">
     <div class="card-body">
@@ -103,7 +119,7 @@
       <div class="card-meta">📍 L’atelier, Montbéliard</div>
     </div>
   </article>
-
+</ul>
 
 
 <footer class="site-footer">

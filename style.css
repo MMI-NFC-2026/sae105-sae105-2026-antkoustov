@@ -713,12 +713,23 @@ html:has(.menu:popover-open) {
   gap: 0.75rem;
 }
  
-/* Galerie : images rondes */
+/* Vignette : images rondes */
+
+.vignette__image {
+  width: 100%;
+  object-fit: cover;
+}
+
+.vignette__image--arche {
+  aspect-ratio: 4 / 3;
+  border-radius: 50% 50% 0.75rem 0.75rem / 75% 75% 0.75rem 0.75rem;
+}
+
 .galerie {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espace-2);
-  margin: var(--espace-2) 0 0;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -726,9 +737,13 @@ html:has(.menu:popover-open) {
 .galerie__image {
   width: 9.5rem;
   height: 9.5rem;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
 }
+
+
+
  
 /* Équipe */
 .equipe {
@@ -1041,21 +1056,51 @@ body {
   border-color: #3f5e36;
 }
 
-.btn-filtrer {
-  margin-top: 6px;
-  padding: 14px 34px;
-  background-color: #3f5e36; /* Vert foncé du bouton */
-  color: #ffffff;
-  border: none;
-  border-radius: 50px; /* Forme pilule */
-  font-size: 1rem;
-  font-weight: 500;
+.btn-filtrer,
+.filtre button,
+.filtre input[type="submit"],
+.filtre-container button,
+.filtre-container input[type="submit"],
+form[action*="atelier"] button[type="submit"],
+form[action*="atelier"] input[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.75rem;
+  background-color: #3f5e36;
+  color: #f4f1e8;
+  border: 2px solid #3f5e36;
+  border-radius: 999px;
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
 }
 
-.btn-filtrer:hover {
+.btn-filtrer:hover,
+.filtre button:hover,
+.filtre input[type="submit"]:hover,
+.filtre-container button:hover,
+.filtre-container input[type="submit"]:hover,
+form[action*="atelier"] button[type="submit"]:hover,
+form[action*="atelier"] input[type="submit"]:hover {
   background-color: #2f4728;
+  border-color: #2f4728;
+  color: #f4f1e8;
+}
+
+.btn-filtrer:active,
+.filtre button:active,
+.filtre input[type="submit"]:active,
+.filtre-container button:active,
+.filtre-container input[type="submit"]:active {
+  transform: scale(0.97);
 }
 
 .btn-register {
@@ -1190,7 +1235,101 @@ body {
   display: block;
 }
 
+.page-404 {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  text-align: center;
+  background-color: #f6f4ec;
+  color: #1f2e22;
+}
 
+.code-404 {
+  margin: 0 0 10px;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #3d6338;
+}
+
+.titre-404 {
+  margin: 0 0 28px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1f1b;
+}
+
+.recherche-404 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cadre du champ de recherche */
+.champ-recherche {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #ffffff;
+  color: #1f2e22;
+  border: 1px solid #b8bdb6;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.champ-recherche::placeholder {
+  color: #7a8079;
+}
+
+.champ-recherche:focus {
+  outline: 2px solid #3d6338;
+  outline-offset: 1px;
+  border-color: #3d6338;
+}
+
+/* Cadre / bouton "Rechercher" */
+.bouton-rechercher {
+  width: 100%;
+  padding: 13px 18px;
+  background-color: #3d6338;
+  color: #ffffff;
+  border: 1px solid #3d6338;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-rechercher:hover {
+  background-color: #31512d;
+}
+
+/* Cadre "Retour à l'accueil" */
+.bouton-retour {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 22px;
+  background-color: #f3f1e8;
+  color: #1a1f1b;
+  border: 1px solid #2c332d;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bouton-retour:hover {
+  background-color: #e8e5d8;
+}
+
+/* Masque visuellement le label tout en gardant l'accessibilité */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 /*footer*/ 
 footer {
@@ -1217,6 +1356,16 @@ footer a:active {
   font-family: "Nunito","Nunito Sans";
   padding: 2.5rem 1.5rem;
   line-height: 1.6;
+} 
+
+/* Force le footer et sa vague à prendre 100% de la largeur de l'écran, même dans un conteneur étroit */
+.site-footer,
+footer,
+.vague--sombre {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
 }
 
 .footer-brand {

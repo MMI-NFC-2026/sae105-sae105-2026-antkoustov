@@ -44,13 +44,12 @@
     </nav>
 
 </header>
- <main id="contenu">
+ <main id="contenu" class="page-atelier">
     <div class="entete-page">
-      <nav aria-label="Fil d'Ariane">
+      <nav class="fil-ariane" aria-label="Fil d'Ariane">
         <ol class="fil-ariane__liste">
           <li class="fil-ariane__item"><a class="fil-ariane__lien" href="index.html">Accueil</a></li>
           <li class="fil-ariane__item"><a class="fil-ariane__lien" href="ateliers.html">Les ateliers</a></li>
-          <li class="fil-ariane__item" aria-current="page">Réparer une crevaison</li>
         </ol>
       </nav>
 
@@ -61,47 +60,48 @@
       </p>
     </div>
 
-    <figure class="vignette">
-      <img
-        class="vignette__image vignette__image--arche"
-        src="medias/item-3-reparer-une-crevaison.jpg"
-        alt="Mains posant un démonte-pneu sur une roue de vélo"
-        width="312"
-        height="208"
-        loading="lazy"
-      >
-      <figcaption class="vignette__legende">
-        Les démonte-pneus : toujours deux, jamais un tournevis.
-      </figcaption>
-    </figure>
+    
+<figure class="vignette">
+  <img
+    class="vignette__image vignette__image--arche"
+    src="medias/item-3-reparer-une-crevaison.jpg"
+    alt="Mains posant un démonte-pneu sur une roue de vélo"
+    width="312"
+    height="234"
+  >
+
+  <figcaption class="vignette__legende">
+    Les démonte-pneus : toujours deux, jamais un tournevis.
+  </figcaption>
+</figure>
 
     <section class="section">
       <aside class="infos" aria-label="Informations pratiques">
         <div class="infos__groupe">
-          <div class="infos__label">Date</div>
+          <div class="infos__label">DATE</div>
           <p class="infos__valeur">samedi 16 janvier 2027</p>
         </div>
         <div class="infos__groupe">
-          <div class="infos__label">Horaire</div>
+          <div class="infos__label">HORAIRE</div>
           <p class="infos__valeur">10 h – 12 h</p>
         </div>
         <div class="infos__groupe">
-          <div class="infos__label">Lieu</div>
+          <div class="infos__label">LIEU</div>
           <p class="infos__valeur">L'atelier, 14 rue de la Côte, Montbéliard</p>
         </div>
         <div class="infos__groupe">
-          <div class="infos__label">Places</div>
+          <div class="infos__label">PLACES</div>
           <p class="infos__valeur">8, il en reste 3</p>
         </div>
         <div class="infos__groupe">
-          <div class="infos__label">Tarif</div>
+          <div class="infos__label">TARIF</div>
           <p class="infos__valeur">gratuit pour les adhérents, 5 € sinon</p>
         </div>
       </aside>
 
       <a class="bouton" href="contact.html">
         <span>S'inscrire à cet atelier</span>
-        <span aria-hidden="true">→</span>
+        <span class="bouton__fleche" aria-hidden="true">→</span>
       </a>
     </section>
 
@@ -109,19 +109,27 @@
       <h2>Ce que vous allez apprendre</h2>
       <ul class="liste-coches">
         <li class="liste-coches__item">
-          <img class="icone icone--terre" src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel correct/icône/coche.svg" alt="" width="20" height="20">
+          <svg class="icone-coche" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
           <span>Démonter et remonter une roue sans abîmer la jante</span>
         </li>
         <li class="liste-coches__item">
-          <img class="icone icone--terre" src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel correct/icône/coche.svg" alt="" width="20" height="20">
+          <svg class="icone-coche" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
           <span>Trouver la fuite, même minuscule</span>
         </li>
         <li class="liste-coches__item">
-          <img class="icone icone--terre" src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel correct/icône/coche.svg" alt="" width="20" height="20">
+          <svg class="icone-coche" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
           <span>Poser une rustine qui tient</span>
         </li>
         <li class="liste-coches__item">
-          <img class="icone icone--terre" src="medias/SAE105 · Kit 4 · Clé de 15 × Naturel correct/icône/coche.svg" alt="" width="20" height="20">
+          <svg class="icone-coche" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
           <span>Choisir la bonne pression pour votre pneu</span>
         </li>
       </ul>
@@ -129,36 +137,40 @@
 
     <section class="section">
       <h2>À apporter</h2>
-      <p>
+      <p class="texte-courant">
         Votre vélo, et une chambre à air de rechange si vous en avez une. Les outils sont fournis.
       </p>
     </section>
 
-    <section class="section">
-      <h2>En images</h2>
-      <ul class="galerie">
-        <li>
-          <img
-            class="galerie__image galerie__image--arche"
-            src="medias/galerie-1.jpg"
-            alt="Réglage d'un vélo sur pied d'atelier"
-            width="152"
-            height="170"
-            loading="lazy"
-          >
-        </li>
-        <li>
-          <img
-            class="galerie__image galerie__image--arche"
-            src="medias/galerie-2.jpg"
-            alt="Établi et outils suspendus dans l'atelier"
-            width="152"
-            height="170"
-            loading="lazy"
-          >
-        </li>
-      </ul>
-    </section>
+ <section class="section">
+  <h2>En images</h2>
+
+  <ul class="galerie">
+
+    <li class="galerie__item">
+      <img
+        class="galerie__image"
+        src="medias/galerie-1.jpg"
+        alt="Réglage d'un vélo sur pied d'atelier"
+        width="152"
+        height="152"
+        loading="lazy"
+      >
+    </li>
+
+    <li class="galerie__item">
+      <img
+        class="galerie__image"
+        src="medias/galerie-2.jpg"
+        alt="Établi et outils dans l'atelier"
+        width="152"
+        height="152"
+        loading="lazy" 
+        >
+    </li>
+  </ul>
+</section>
+    
 
     <section class="section">
       <h2>Un autre atelier ?</h2>
@@ -167,17 +179,29 @@
           class="carte__visuel"
           src="medias/item-4-regler-ses-freins.jpg"
           alt="Étrier et disque de frein sur un vélo"
-          width="310"
-          height="176"
+          width="620"
+          height="352"
           loading="lazy"
         >
         <div class="carte__corps">
-          <span class="badge carte__badge">INTERMÉDIAIRE</span>
+          <span class="badge badge--clair carte__badge">INTERMÉDIAIRE</span>
           <h3 class="carte__titre">
             <a class="carte__lien" href="atelier-freins.html">Régler ses freins à disque</a>
           </h3>
-          <p class="carte__info">Mer. 20 janv. · 18 h – 20 h</p>
-          <p class="carte__info">L'atelier, Montbéliard</p>
+          <p class="carte__info">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            <span>Mer. 20 janv. · 18 h – 20 h</span>
+          </p>
+          <p class="carte__info">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>L'atelier, Montbéliard</span>
+          </p>
         </div>
       </article>
     </section>
