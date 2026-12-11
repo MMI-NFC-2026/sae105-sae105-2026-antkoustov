@@ -6,7 +6,7 @@
     <title>Atelier-crevaison</title>
 
 <link rel="stylesheet" href="style.css"> 
-</head>
+</head> 
 <body>
 <header class="site-header">
 
@@ -60,7 +60,6 @@
       </p>
     </div>
 
-    
 <figure class="vignette">
   <img
     class="vignette__image vignette__image--arche"
@@ -69,7 +68,6 @@
     width="312"
     height="234"
   >
-
   <figcaption class="vignette__legende">
     Les démonte-pneus : toujours deux, jamais un tournevis.
   </figcaption>
@@ -103,6 +101,7 @@
         <span>S'inscrire à cet atelier</span>
         <span class="bouton__fleche" aria-hidden="true">→</span>
       </a>
+      
     </section>
 
     <section class="section">
@@ -250,16 +249,25 @@
 
     <hr class="footer-divider">
 
-    <nav class="footer-links">
-      <a href="/ateliers">Les ateliers</a>
-      <a href="/association">L'association</a>
-      <a href="/contact">Contact et adhésion</a>
-      <a href="/mentions-legales">Mentions légales</a>
-    </nav>
+ <nav class="footer-links">
+            <a href="ateliers.html">Les ateliers</a>
+            <a href="association.html">L'association</a>
+            <a href="contact.html">Contact et adhésion</a>
+            <a href="mentions-legales.html">Mentions légales</a>
+        </nav>
 
     <!-- Mention légale en bas -->
     <p class="footer-copyright">© 2027 Clé de 15 — association loi 1901</p>
   </div>
 </footer>
+<dialog id="lightbox" aria-label="Aperçu agrandi de la photo">
+    <button type="button" id="lightbox-close" aria-label="Fermer l’aperçu">✕</button>
+    <button type="button" id="lightbox-prev" aria-label="Photo précédente">‹</button>
+    <img id="lightbox-img" src="medias/item-3-reparer-une-crevaison.jpg" alt="">
+    <p id="lightbox-caption"></p>
+    <p id="lightbox-counter" aria-live="polite"></p>
+    <button type="button" id="lightbox-next" aria-label="Photo suivante">›</button>
+  </dialog>
+  <script src="lightbox.js"></script>
 </body>
 </html> 
